@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Vortex ERP: punto de venta, inventario, finanzas y asistente IA para pequeños negocios.">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Vortex ERP</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- ===== Pantalla de bienvenida ===== -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <svg class="splash-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="12" class="logo-bg"/>
+        <path d="M14 15l10 19 10-19" class="logo-v"/>
+        <circle cx="24" cy="12" r="2.4" class="logo-dot"/>
+      </svg>
+    <p class="splash-title">Vortex <span>ERP</span></p>
+  </div>
+
+  <!-- ===== Primer arranque: crear el negocio y su administrador ===== -->
+  <section id="setup" class="login" hidden aria-labelledby="setup-title">
+    <header class="login-head">
+      <svg class="login-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="12" class="logo-bg"/>
+        <path d="M14 15l10 19 10-19" class="logo-v"/>
+        <circle cx="24" cy="12" r="2.4" class="logo-dot"/>
+      </svg>
+      <h1 id="setup-title">Bienvenido a Vortex <span>ERP</span></h1>
+      <p>Configura tu negocio. Tú serás el administrador.</p>
+    </header>
+    <form id="setup-form" class="card form" novalidate autocomplete="off">
+      <label>Nombre del negocio
+        <input name="business" required maxlength="60" autocomplete="organization">
+      </label>
+      <label>Tu nombre
+        <input name="name" required maxlength="40" autocomplete="name">
+      </label>
+      <label>Usuario para iniciar sesión
+        <input name="user" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\-]{3,30}" autocapitalize="none" autocomplete="username">
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" required minlength="8" maxlength="64" autocomplete="new-password" aria-describedby="pw-help">
+      </label>
+      <p id="pw-help" class="field-help">Mínimo 8 caracteres, con letras y números.</p>
+      <label>Confirmar contraseña
+        <input name="password2" type="password" required minlength="8" maxlength="64" autocomplete="new-password">
+      </label>
+      <label>Efectivo inicial en caja (opcional)
+        <input name="cash" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+      </label>
+      <p id="setup-error" class="error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Crear negocio</button>
+    </form>
+  </section>
+
+  <!-- ===== Inicio de sesión ===== -->
+  <section id="login" class="login" hidden aria-labelledby="login-title">
+    <header class="login-head">
+      <svg class="login-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="12" class="logo-bg"/>
+        <path d="M14 15l10 19 10-19" class="logo-v"/>
+        <circle cx="24" cy="12" r="2.4" class="logo-dot"/>
+      </svg>
+      <h1 id="login-title">Vortex <span>ERP</span></h1>
+      <p id="login-business"></p>
+    </header>
+    <form id="login-form" class="card form" novalidate autocomplete="off">
+      <label>Usuario
+        <input id="login-user" name="user" type="text" required autocapitalize="none" autocomplete="username">
+      </label>
+      <label>Contraseña o PIN
+        <input id="login-secret" name="secret" type="password" required maxlength="64" autocomplete="current-password">
+      </label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+      <button type="button" class="btn-link" data-action="open-recover">Olvidé la contraseña del administrador</button>
+      <p class="hint">¿Eres trabajador y olvidaste tu PIN? Pide al administrador que lo restablezca.</p>
+    </form>
+  </section>
+
+  <!-- ===== Aplicación principal ===== -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <button id="btn-back" class="icon-btn" type="button" aria-label="Regresar" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button id="btn-menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <h1 id="page-title">Inicio</h1>
+    </header>
+
+    <aside id="drawer" class="drawer" aria-label="Menú principal" hidden>
+      <div class="drawer-head">
+        <span class="avatar avatar-lg" id="drawer-initial" aria-hidden="true"></span>
+        <strong id="drawer-business"></strong>
+        <small id="drawer-user"></small>
+      </div>
+      <nav>
+        <ul>
+          <li data-admin><a href="#/finanzas">Finanzas</a></li>
+          <li data-admin><a href="#/usuarios">Trabajadores</a></li>
+          <li><a href="#/tickets">Historial de tickets</a></li>
+          <li><a href="#/cortes">Cortes de caja</a></li>
+          <li data-admin><a href="#/configuracion">Configuración</a></li>
+          <li><button type="button" data-action="change-secret" id="btn-change-secret">Cambiar mi contraseña</button></li>
+          <li data-admin><button type="button" data-action="sync">Sincronizar con la nube</button></li>
+          <li><button type="button" data-action="logout" class="danger">Cerrar sesión</button></li>
+        </ul>
+      </nav>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+
+    <nav class="bottom-nav" aria-label="Secciones">
+      <a href="#/dashboard" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>
+        <span>Inicio</span>
+      </a>
+      <a href="#/vender" data-tab="vender">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H7M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/></svg>
+        <span>Vender</span>
+      </a>
+      <a href="#/inventario" data-tab="inventario">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>
+        <span>Inventario</span>
+      </a>
+      <a href="#/ia" data-tab="ia" data-admin>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>
+        <span>IA</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ===== Diálogo genérico (HTML5 <dialog>) ===== -->
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="dialog-form" novalidate>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <p id="dialog-error" class="error" role="alert"></p>
+      <menu id="dialog-actions" class="dialog-actions"></menu>
+    </form>
+  </dialog>
+
+  <!-- ===== Notificaciones ===== -->
+  <output id="toast" class="toast" role="status" aria-live="polite"></output>
+  <progress id="loader" class="loader" hidden aria-label="Cargando"></progress>
+
+  <script src="js/bridge.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

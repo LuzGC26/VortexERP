@@ -1,0 +1,21 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Llaves de firma y archivos con secretos: nunca al repositorio
+*.jks
+*.keystore
+google-services.json
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/

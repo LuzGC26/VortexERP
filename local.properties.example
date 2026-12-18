@@ -1,0 +1,9 @@
+# Copia este archivo como local.properties y llena tus valores.
+# local.properties está en .gitignore: nunca se sube al repositorio.
+sdk.dir=C\:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
+
+# Firma de la versión release (opcional; sin estos datos solo se genera la versión debug)
+VORTEX_STORE_FILE=vortex-release.jks
+VORTEX_STORE_PASSWORD=
+VORTEX_KEY_ALIAS=vortex
+VORTEX_KEY_PASSWORD=

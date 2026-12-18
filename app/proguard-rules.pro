@@ -1,0 +1,2 @@
+-keep class com.vortex.erp.data.entity.** { *; }
+-keep class com.vortex.erp.ai.** { *; }

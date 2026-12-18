@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta sobria (igual que assets/www/css/app.css) -->
+    <color name="bg">#F5F7FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text">#1D2733</color>
+    <color name="primary">#2F5E9E</color>
+    <color name="primary_dark">#234A7E</color>
+</resources>

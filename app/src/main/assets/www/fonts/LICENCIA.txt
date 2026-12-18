@@ -1,0 +1,10 @@
+Source Sans Pro (Regular, SemiBold, Bold)
+
+Copyright 2010, 2012, 2014 Adobe Systems Incorporated (http://www.adobe.com/),
+with Reserved Font Name 'Source'.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: http://scripts.sil.org/OFL
+
+Los archivos .ttf se incluyen sin modificaciones dentro de la app para que
+la interfaz no dependa de internet para cargar la tipografía.
